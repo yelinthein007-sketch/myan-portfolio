@@ -1,3 +1,11 @@
+      - name: Set custom APK logo
+        run: |
+          if [ -f "logo.png" ]; then
+            flutter pub add --dev flutter_launcher_icons
+            printf "flutter_launcher_icons:\n  android: true\n  image_path: \"logo.png\"\n" > flutter_launcher_icons.yaml
+            dart run flutter_launcher_icons
+          fi
+
 import 'dart:convert';
 import 'dart:ui';
 import 'package:flutter/material.dart';
